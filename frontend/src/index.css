@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+
+
+@theme{
+  --color-primaryBackground: #c8e3e8;
+  --color-wishlist: #fcfafb;
+  --color-productBackground: #F6F7FB;
+  --color-borderColor: #cfcaca
+}
