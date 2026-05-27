@@ -1,14 +1,15 @@
 // import React from 'react'
-import type { RootState } from '../Type/types';
-import { useSelector } from 'react-redux';
+
 import { Navigate, Outlet } from 'react-router-dom';
+import ROUTES from '../api/routes';
+import { useAppSelector } from '../redux/hooks/hooks';
 
 const ResetPasswordProtectedRoute = () => {
-    const {resetEmail} = useSelector((state: RootState)=> state.auth);
+    const {resetEmail} = useAppSelector((state)=> state.auth);
   return (
     <>
       {
-        resetEmail ? <Outlet /> : <Navigate to="/forgot-password"/>
+        resetEmail ? <Outlet /> : <Navigate to={ROUTES.FORGOT_PASSWORD}/>
       }
     </>
   )

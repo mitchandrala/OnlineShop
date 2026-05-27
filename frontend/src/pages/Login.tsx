@@ -3,15 +3,15 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema, type LoginFormData,} from "../schemas/authSchema";
 import { Link, useNavigate } from "react-router-dom"
-import type { AppDispatch, RootState} from "../Type/types";
-import { useDispatch, useSelector } from "react-redux";
 import { loginUser } from "../redux/slices/authSlice";
 import toast from "react-hot-toast";
+import ROUTES from "../api/routes";
+import { useAppDispatch, useAppSelector } from "../redux/hooks/hooks";
 
 const Login = () => {
   const navigate = useNavigate();
-  const dispatch = useDispatch<AppDispatch>();
-  const {loading} = useSelector((state: RootState)=> state.auth);
+  const dispatch = useAppDispatch();
+  const {loading} = useAppSelector((state)=> state.auth);
 
   const {
     register,
@@ -21,12 +21,10 @@ const Login = () => {
 
   const onSubmit = async (values: LoginFormData) => {
     const result = await dispatch(loginUser(values));
-    console.log(result)
-    console.log(loginUser.fulfilled)
 
     if (loginUser.fulfilled.match(result)) {
       toast.success("Login successful");
-      navigate("/");
+      navigate(ROUTES.HOME);
     }
 
     if (loginUser.rejected.match(result)) {
@@ -39,8 +37,6 @@ const Login = () => {
     {/* <Navbar /> */}
       {/* <h5 className="text-3xl text-center mt-6">Login Page</h5> */}
       <div className=" bg-[#F3F4F6]">
-         {/* {(error && !isAuthenticated) ? <div className="text-center h-5  pt-2 text-red-600">{error}</div> : <div className="h-5  pt-2"></div>} */}
-      
       <div className="flex h-130 justify-center items-center bg-[#F3F4F6]">
        
         <Card className="h-110 w-90 flex flex-col items-center gap-4"  shadow="xl" padding="xl" component="div">
@@ -58,7 +54,7 @@ const Login = () => {
               </Card.Section>
             
               <Card.Section>
-                <Link to="/forgot-password" ><div className=" relative left-15 text-sm hover:cursor-pointer hover:underline">Forgot Password?</div></Link>
+                <Link to={ROUTES.FORGOT_PASSWORD} ><div className=" relative left-15 text-sm hover:cursor-pointer hover:underline">Forgot Password?</div></Link>
               </Card.Section>
 
               <Card.Section className="w-[82%]">
@@ -68,7 +64,7 @@ const Login = () => {
             </form>
 
             <Card.Section>
-              <div className="text-sm text-center">Don't have an account? <Link className="cursor-pointer hover:underline" to="/signup">Sign Up</Link></div>
+              <div className="text-sm text-center">Don't have an account? <Link className="cursor-pointer hover:underline" to={ROUTES.SIGNUP}>Sign Up</Link></div>
             </Card.Section>
 
         </Card>
@@ -80,3 +76,4 @@ const Login = () => {
 }
 
 export default Login
+

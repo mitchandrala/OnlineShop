@@ -3,12 +3,12 @@
 import { Button } from "@mantine/core"
 import { FaArrowLeft } from "react-icons/fa";
 import { Link } from "react-router-dom";
-import type { RootState } from "../Type/types";
-import { useSelector } from "react-redux";
+import ROUTES from "../api/routes";
+import { useAppSelector } from "../redux/hooks/hooks";
 
 
 const PageNotFound = () => {
-  const {user} = useSelector((state: RootState)=> state.auth);
+  const {user} = useAppSelector((state)=> state.auth);
   return (
     <div className='h-150 flex items-center justify-center flex-col gap-5'>
       <div className="text-8xl">404</div>
@@ -16,7 +16,7 @@ const PageNotFound = () => {
       <h3 className="w-100 text-center">
         The page you were looking for appears to have been moved, deleted, or does not exist.
       </h3>
-      {user && <Link to="/"><Button radius={20} leftSection={<FaArrowLeft />}>Back to Home</Button></Link>}
+      {user && <Link to={ROUTES.HOME}><Button radius={20} leftSection={<FaArrowLeft />}>Back to Home</Button></Link>}
     </div>
   )
 }

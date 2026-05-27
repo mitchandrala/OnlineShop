@@ -1,20 +1,18 @@
-// import React from 'react'
-
 import { Button, Card, TextInput } from "@mantine/core"
 import { useForm } from "react-hook-form";
-import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import type { AppDispatch, RootState } from "../Type/types";
 import { forgotPasswordSchema, type ForgotPasswordData } from "../schemas/authSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { forgotPassword } from "../redux/slices/authSlice";
 import toast from "react-hot-toast";
+import ROUTES from "../api/routes";
+import { useAppDispatch, useAppSelector } from "../redux/hooks/hooks";
 
 const ForgotPassword = () => {
 
     const navigate = useNavigate();
-    const dispatch = useDispatch<AppDispatch>();
-    const {loading} = useSelector((state: RootState)=> state.auth);
+    const dispatch = useAppDispatch();
+    const {loading} = useAppSelector((state)=> state.auth);
 
     const {
         register,
@@ -28,7 +26,7 @@ const ForgotPassword = () => {
 
         if(forgotPassword.fulfilled.match(result)){
             toast.success("Email verified");
-            navigate("/reset-password");
+            navigate(ROUTES.RESET_PASSWORD);
         }
 
         if(forgotPassword.rejected.match(result)){

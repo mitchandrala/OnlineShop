@@ -30,6 +30,10 @@ export type UserCartType  = {
    totalPrice: number;
 }
 
+export type UserWishlistType = {
+    items: CartItemType[];
+}
+
 export type UserType = {
     name:string,
     email: string,

@@ -1,31 +1,36 @@
 import { useEffect} from 'react';
-import { IoIosAdd } from "react-icons/io";
+import { IoIosAdd, IoMdHeart } from "react-icons/io";
 import { FiMinus } from "react-icons/fi";
 import { useDispatch, useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
 import { Button, Image, Rating } from '@mantine/core';
-import type { RootState, AppDispatch, CartItemType, UserCartType} from "../Type/types";
+import type { RootState, AppDispatch, CartItemType, UserCartType, UserWishlistType} from "../Type/types";
 import { fetchSingleProduct } from '../redux/slices/productSlice';
 import { BsCheckCircleFill } from "react-icons/bs";
 import { FaRegHeart } from 'react-icons/fa';
 import { addToCart, decrementQuantity, incrementQuantity } from '../redux/slices/cartSlice';
+import { toggleWishlist } from '../redux/slices/wishlistSlice';
+import { useAppDispatch, useAppSelector } from '../redux/hooks/hooks';
 
 const ProductDetail = () => {
     const {id} = useParams();
-    const dispatch = useDispatch<AppDispatch>();
-    const {product,loading,error} = useSelector((state: RootState)=> state.products);
-    const { user } = useSelector((state: RootState) => state.auth);
+    const dispatch = useAppDispatch();
+    const {product,loading,error} = useAppSelector((state)=> state.products);
+    const { user } = useAppSelector((state) => state.auth);
     if (!user) {
         return null;
     }
-    const userCart: UserCartType | null = useSelector((state: RootState)=>{
+    const userCart: UserCartType | null = useAppSelector((state)=>{
         return user?.email ? state.cart.carts[user?.email]: null;
     });
     const items: CartItemType[] = userCart?.items || [];
-    // const cartItem: = userCart?.items;const 
-    // console.log(items)
-
     const cartItem: CartItemType | undefined = items.find((item) => item.id === Number(product?.id))
+
+    const userWishlist: UserWishlistType | null = useAppSelector((state)=>{
+        return user?.email ? state.whishlist.wishlists[user?.email]: null;
+    });
+    const wishlistItems:CartItemType[] = userWishlist?.items || [];
+    const wishlistItem: CartItemType | undefined = wishlistItems.find((item) => item.id === Number(product?.id))
 
     useEffect(() => {
         dispatch(fetchSingleProduct(Number(id)));
@@ -54,7 +59,10 @@ const ProductDetail = () => {
                     
                 </div>
                 <Button onClick={()=> dispatch(addToCart({email: user.email, product: product}))} className='mt-5 ml-5'>Add to Cart</Button>
-                <div className="bg-productBackground rounded-4xl w-10 h-10 mt-5 ml-3 flex items-center justify-center hover:cursor-pointer"><FaRegHeart className="cursor-pointer" size={20} /></div>
+                {/* <div className="bg-productBackground rounded-4xl w-10 h-10 mt-5 ml-3 f3lex items-center justify-center hover:cursor-pointer"><FaRegHeart className="cursor-pointer" size={20} /></div> */}
+                <div className="bg-productBackground rounded-4xl shadow w-10 mt-5 ml- h-10 flex items-center justify-center hover:cursor-pointer pt-1" onClick={()=> dispatch(toggleWishlist({email: user?.email, product: product}))}>
+                    {!wishlistItem ? <FaRegHeart className="cursor-pointer " size={20} />:<IoMdHeart className="text-red-500" size={25} />}
+                </div>
                 
             </div>
         </div>
