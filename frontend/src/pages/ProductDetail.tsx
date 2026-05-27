@@ -48,7 +48,7 @@ const ProductDetail = () => {
             <div className="w-full text-md pb-5 text-green-600 flex items-center gap-2"><BsCheckCircleFill size={20}/><div className='text-center pb-1'>In Stock</div></div>
             <div className='flex pt-5 gap-5 items-center pb-5 border-borderColor  border-t'>
                 <div className='flex items-center gap-5 pt-5'>
-                    <div className=''><Button variant='outline' radius={20}onClick={()=> dispatch(decrementQuantity({email: user.email,id: Number(cartItem?.id)}))}><FiMinus /></Button></div>
+                    <div className=''><Button variant='outline' radius={20}onClick={()=> dispatch(decrementQuantity({email: user.email,id: Number(cartItem?.id)}))} disabled={cartItem?.quantity === 1}><FiMinus /></Button></div>
                     <div className='text-xl'>{cartItem?.quantity || 0}</div>
                     <div className=''><Button className='bg-white border-red-500' variant='outline'  radius={20} onClick={()=> dispatch(incrementQuantity({email: user.email,id: Number(cartItem?.id)}))}><IoIosAdd size={20} className=""/></Button></div>
                     
