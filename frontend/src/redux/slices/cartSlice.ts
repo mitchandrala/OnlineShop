@@ -1,5 +1,5 @@
 import { createSlice,type PayloadAction  } from "@reduxjs/toolkit";
-import type { CartItemType, ProductType, UserCartType} from "../../Type/types";
+import type { CartItemType, UserCartType} from "../../Type/types";
 
 // interface CartState {
 //   carts: {
@@ -30,7 +30,7 @@ const cartSlice = createSlice({
     name: "cart",
     initialState: initialState,
     reducers:{
-        addToCart(state, action: PayloadAction<{email: string; product: ProductType}>){
+        addToCart(state, action: PayloadAction<{email: string; product: CartItemType}>){
             const { email, product } = action.payload;
             if (!state.carts[email]) {
                 state.carts[email] = {

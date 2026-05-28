@@ -2,16 +2,17 @@ import { Button, Card, PasswordInput, TextInput } from "@mantine/core"
 import { useForm,} from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { AppDispatch, RootState,} from "../Type/types";
 import { registerSchema,type RegisterFormData,} from "../schemas/authSchema";
-import { useDispatch, useSelector } from "react-redux";
 import { registerUser} from "../redux/slices/authSlice";
 import toast from "react-hot-toast";
+import ROUTES from "../api/routes";
+import { useAppDispatch, useAppSelector } from "../redux/hooks/hooks";
 
 const SignUp = () => {
 
-  const {loading} = useSelector((state: RootState)=> state.auth);
-  const dispatch = useDispatch<AppDispatch>();
+  const dispatch = useAppDispatch();
+  const {loading} = useAppSelector((state)=> state.auth);
+  
   const navigate = useNavigate();
 
   const {
@@ -63,7 +64,7 @@ const SignUp = () => {
                     </form>
         
                     <Card.Section>
-                      <div className="text-sm text-center">Already have an account? <Link className="cursor-pointer hover:underline" to="/login">Login</Link></div>
+                      <div className="text-sm text-center">Already have an account? <Link className="cursor-pointer hover:underline" to={ROUTES.LOGIN}>Login</Link></div>
                     </Card.Section>
         
                 </Card>

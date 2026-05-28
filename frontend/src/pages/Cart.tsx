@@ -1,4 +1,4 @@
-import { useSelector,useDispatch } from "react-redux"
+// import { useSelector,useDispatch } from "react-redux"
 import {
   useReactTable,
   getCoreRowModel,
@@ -7,27 +7,28 @@ import {
 } from "@tanstack/react-table";
 import { FaArrowLeft } from "react-icons/fa";
 import { MdDelete } from "react-icons/md";
-import type { AppDispatch,  CartItemType,  RootState, UserCartType } from "../Type/types";
+import type { CartItemType, UserCartType } from "../Type/types";
 import { Button, Image } from "@mantine/core";
 import { clearCart, decrementQuantity, incrementQuantity, removeItemCart } from "../redux/slices/cartSlice";
 import { IoIosAdd } from "react-icons/io";
 import { FiMinus } from "react-icons/fi";
 import { Link } from "react-router-dom";
+import ROUTES from "../api/routes";
+import { useAppDispatch, useAppSelector } from "../redux/hooks/hooks";
 
 const Cart = () => {
-  const dispatch = useDispatch<AppDispatch>();
-  const { user } = useSelector((state: RootState) => state.auth);
+  const dispatch = useAppDispatch();
+  const user = useAppSelector((state) => state.auth.user);
   if (!user) {
     return null;
   }
 
-  const userCart: UserCartType | null = useSelector((state: RootState)=>{
+  const userCart: UserCartType | null = useAppSelector((state)=>{
     return user?.email ? state.cart.carts[user?.email]: null;
   });
 
   const items:CartItemType[] = userCart?.items || [];
   const totalPrice: number = userCart?.totalPrice || 0;
-  
 
   const columnHelper = createColumnHelper<CartItemType>();
 
@@ -46,7 +47,7 @@ const Cart = () => {
     columnHelper.accessor("title", {
       header: "Name",
       cell: (info) => <div className=" flex justify-start w-70">
-        <Link to={`/product/${Number(info.row.original.id)}`} className="hover:text-blue-700 hover:underline">{info.getValue()}</Link>
+        <Link to={ROUTES.SINGLE_PRODUCT(Number(info.row.original.id))} className="hover:text-blue-700 hover:underline">{info.getValue()}</Link>
       </div>
     }),
 
@@ -157,7 +158,7 @@ const Cart = () => {
     <div className="flex h-130 w-full flex-col justify-center items-center gap-10">
       <div className="text-4xl">Cart is empty</div>
       <div className="">
-        <Link to="/products"><Button radius={"md"} size={"md"}className="" leftSection={<FaArrowLeft />}>Back to Shopping</Button></Link>
+        <Link to={ROUTES.PRODUCTS}><Button radius={"md"} size={"md"}className="" leftSection={<FaArrowLeft />}>Back to Shopping</Button></Link>
       </div>
     </div>
     </>

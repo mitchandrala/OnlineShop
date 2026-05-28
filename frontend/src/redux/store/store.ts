@@ -1,6 +1,7 @@
 import { configureStore } from "@reduxjs/toolkit";
 import productReducer from "../slices/productSlice";
 import cartReducer from "../slices/cartSlice"
+import whishlistReucer from "../slices/wishlistSlice";
 import authReducer from "../slices/authSlice"
 import {persistReducer,persistStore} from "redux-persist";
 import storage from "redux-persist/es/storage";
@@ -17,13 +18,20 @@ const cartPersistConfig = {
   storage,
 };
 
+const wishlistPersistConfig = {
+  key: "wishlist",
+  storage,
+}
+
 const persistAuthReducer = persistReducer(authPersistConfig,authReducer);
+const persistWishlistReducer = persistReducer(wishlistPersistConfig, whishlistReucer);
 const persistCartReducer = persistReducer(cartPersistConfig,cartReducer);
 
 export const store = configureStore({
   reducer: {
     auth: persistAuthReducer,
     products: productReducer,
+    whishlist:persistWishlistReducer,
     cart: persistCartReducer,
   },
   middleware: (getDefaultMiddleware) =>
