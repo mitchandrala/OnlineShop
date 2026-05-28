@@ -1,10 +1,9 @@
 import { useEffect} from 'react';
 import { IoIosAdd, IoMdHeart } from "react-icons/io";
 import { FiMinus } from "react-icons/fi";
-import { useDispatch, useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
 import { Button, Image, Rating } from '@mantine/core';
-import type { RootState, AppDispatch, CartItemType, UserCartType, UserWishlistType} from "../Type/types";
+import type { CartItemType, UserCartType, UserWishlistType} from "../Type/types";
 import { fetchSingleProduct } from '../redux/slices/productSlice';
 import { BsCheckCircleFill } from "react-icons/bs";
 import { FaRegHeart } from 'react-icons/fa';

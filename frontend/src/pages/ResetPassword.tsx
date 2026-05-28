@@ -2,8 +2,6 @@
 
 import { Button, Card, PasswordInput } from "@mantine/core"
 import { useNavigate } from "react-router-dom";
-import type { AppDispatch, RootState } from "../Type/types";
-import { useDispatch, useSelector } from "react-redux";
 import { resetPasswordSchema, type ResetPasswordData } from "../schemas/authSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";

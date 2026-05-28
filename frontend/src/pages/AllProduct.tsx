@@ -34,8 +34,11 @@ const AllProduct = () => {
     }
 
     useEffect(() => {
-        dispatch(fetchProducts());
-    }, [dispatch]);
+      if(products.length === 0){
+        !products.length
+          dispatch(fetchProducts()); 
+      }
+    }, [dispatch, products.length]);
 
     if (loading && products.length === 0) return <div className="flex justify-center items-center h-screen"><h1 className="text-2xl text-center">Loading...</h1></div>;
 
