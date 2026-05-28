@@ -34,7 +34,6 @@ const Login = () => {
 
   return (
     <>
-    {/* <Navbar /> */}
       {/* <h5 className="text-3xl text-center mt-6">Login Page</h5> */}
       <div className=" bg-[#F3F4F6]">
       <div className="flex h-130 justify-center items-center bg-[#F3F4F6]">
@@ -70,7 +69,6 @@ const Login = () => {
         </Card>
       </div>
       </div>
-      {/* <Footer  /> */}
     </>
   )
 }
