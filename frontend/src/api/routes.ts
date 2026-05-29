@@ -11,11 +11,12 @@ const ROUTES = {
     RESET_PASSWORD: "/reset-password",
 
     CONTACT: "/contact",
-    POPULAR: "/popular",
+    // POPULAR: "/popular",
     PAGE_NOT_FOUND: "*",
 
     CART: "/cart",
     WISHLIST: "/wishlist",
+    TOP_POPULAR: "/top-popular",
 }
 
 export default ROUTES;

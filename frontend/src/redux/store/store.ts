@@ -23,14 +23,21 @@ const wishlistPersistConfig = {
   storage,
 }
 
+const productPersistConfig = {
+  key: "products",
+  storage,
+  whitelist: ["products"],
+};
+
 const persistAuthReducer = persistReducer(authPersistConfig,authReducer);
+const persistProductReducer = persistReducer(productPersistConfig,productReducer);
 const persistWishlistReducer = persistReducer(wishlistPersistConfig, whishlistReucer);
 const persistCartReducer = persistReducer(cartPersistConfig,cartReducer);
 
 export const store = configureStore({
   reducer: {
     auth: persistAuthReducer,
-    products: productReducer,
+    products: persistProductReducer,
     whishlist:persistWishlistReducer,
     cart: persistCartReducer,
   },
