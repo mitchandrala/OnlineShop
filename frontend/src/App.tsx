@@ -16,6 +16,7 @@ import PublicRoue from "./Components/PublicRoue";
 import ResetPasswordProtectedRoute from "./Components/ResetPasswordProtectedRoute";
 import Wishlist from "./pages/Wishlist";
 import ROUTES from "./api/routes";
+import TopPopular from "./pages/TopPopular";
 
 function App() {
 
@@ -44,6 +45,7 @@ function App() {
           <Route path={ROUTES.PRODUCT_DETAIL} element={<ProductDetail />}/>
           <Route path={ROUTES.CART} element={<Cart/>}/>
           <Route path={ROUTES.WISHLIST} element={<Wishlist />}/>
+          <Route path={ROUTES.TOP_POPULAR} element={<TopPopular />} />
         </Route>
         
       </Routes>

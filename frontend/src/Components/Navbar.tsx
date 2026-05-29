@@ -3,7 +3,7 @@ import { CiHeart } from "react-icons/ci";
 import logo from "../assets/logo.png";
 import { FaCartPlus } from "react-icons/fa";
 import { Image, Indicator} from "@mantine/core"
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import type { CartItemType, UserCartType, UserWishlistType } from "../Type/types";
 import {logout} from '../redux/slices/authSlice';
 import ROUTES from "../api/routes";
@@ -11,6 +11,9 @@ import { useAppDispatch, useAppSelector } from "../redux/hooks/hooks";
 
 const Navbar = () => {
     const dispatch = useAppDispatch();
+    const location = useLocation();
+    const productLink = location.pathname.includes("/products") ? location.pathname + location.search : localStorage.getItem("lastProductPage") || ROUTES.PRODUCTS;
+
     const { user } = useAppSelector((state) => state.auth);
     const userCart: UserCartType | null = useAppSelector((state)=>{
         return user?.email ? state.cart.carts[user?.email]: null;
@@ -37,7 +40,7 @@ const Navbar = () => {
                     <div className="w-10 mr-4"><MdOutlineAccountCircle className="h-9 w-9" /></div>
                     <div className="flex w-80 flex-col">
                         <div className="w-full h-7">{user ? `${user?.name}` : "Account"}</div>
-                        {user ?<div className="w-full hover:text-blue-500 hover:cursor-pointer" onClick={()=> dispatch(logout())}>Logout</div>:<Link to={ROUTES.LOGIN}><div className="w-full hover:text-blue-500 hover:cursor-pointer">Login / Register</div></Link> }
+                        {user ?<div className="w-full hover:text-blue-500 hover:cursor-pointer" onClick={()=> {localStorage.removeItem("lastProductPage");dispatch(logout())}}>Logout</div>:<Link to={ROUTES.LOGIN}><div className="w-full hover:text-blue-500 hover:cursor-pointer">Login / Register</div></Link> }
                     </div>
                 </div>
                 {user && <>
@@ -53,13 +56,13 @@ const Navbar = () => {
         <div className="w-full flex justify-center h-16 items-center  px-20 border-b border-borderColor">
             <div className="flex gap-7 h-full items-center">
                 <div className="cursor-pointer group relative h-full flex items-center   font-medium transition-colors duration-300">
-                    <Link to={ROUTES.POPULAR}><span>Top Popular</span></Link>
+                    <Link to={ROUTES.TOP_POPULAR}><span>Top Popular</span></Link>
                     <span className="absolute bottom-0 left-0 w-0 h-0.75 rounded-t-full bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
                 </div>
 
                 
                     <div className="cursor-pointer  group relative h-full flex items-center   font-medium transition-colors duration-300">
-                        <Link to={ROUTES.PRODUCTS}><span>Product</span></Link>
+                        <Link to={productLink}><span>Product</span></Link>
                         <span className="absolute bottom-0 left-0 w-0 h-0.75 rounded-t-full bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
                     </div>
                 
